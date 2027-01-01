@@ -1,0 +1,50 @@
+/* Responsive fixes. Loaded after style.min.css */
+html,body{overflow-x:hidden;overflow-x:clip}
+img{max-width:100%}
+[id=home],[id=about],[id=service],[id=workings],[id=team],[id=contact]{scroll-margin-top:80px}
+
+/* Phones and tablets: never hide content behind slide-in animations */
+@media (max-width:991.98px){
+  .title,.gallery,.service,.about,.max,.imax,.team_member,.team{transform:none!important;animation:none!important}
+  .sticky-top>.container{display:flex!important;align-items:flex-start;gap:8px}
+  .sticky-top .navbar{flex:1;width:auto;min-width:0}
+  .btn_free_trial{margin-top:12px;white-space:nowrap}
+  .navbar-collapse{max-height:70vh;overflow-y:auto}
+}
+
+/* Popups fit any screen */
+.popup{inset:0;padding:12px}
+.popup_content{width:min(92vw,520px);max-height:92vh;max-height:92dvh;overflow-y:auto}
+.signup_form_row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0;width:100%}
+.signup_form_row>.col{flex:1 1 220px;margin:0;padding:0 4px}
+.signup_form_row>.signup_form_button{flex:0 0 auto}
+
+@media (min-width:768px) and (max-width:991.98px){
+  .heading{font-size:clamp(2.6rem,5.5vw,3.5rem)}
+  .title,.gallery,.about>.text,.max,.imax{min-width:0}
+  .text{min-width:0}
+}
+
+@media (max-width:767.98px){
+  .heading{font-size:clamp(2.1rem,10vw,3rem);text-align:center}
+  .heading img.ml{width:clamp(90px,30vw,170px);height:auto;margin-left:-24px}
+  .heading .mt{margin-top:-5vw}
+  .title{text-align:center}
+  .img,.img-2{width:100%!important;max-width:260px;height:clamp(180px,55vw,300px)!important;object-fit:cover}
+  .count{width:100%;display:flex;flex-direction:column;gap:12px}
+  .text{min-width:0;padding-left:8px;padding-right:8px}
+  .max,.imax{max-width:100%;width:100%}
+  .max{text-align:center}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:0}
+  .grid .line{grid-column:1/-1}
+  .footer{column-gap:12px}
+  .footer>*{min-width:0;overflow-wrap:anywhere}
+}
+
+/* Very small phones */
+@media (max-width:359.98px){
+  .navbar-brand{font-size:1rem}
+  .btn_free_trial{font-size:.85rem;padding:.3rem .5rem}
+  .footer{grid-template-areas:"support" "navigation" "stay-connected" "locate"}
+  .footer>.navigation{justify-self:center}
+}
